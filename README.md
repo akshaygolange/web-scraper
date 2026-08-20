@@ -53,6 +53,11 @@ GET /api/products/:slug
 
 POST /api/products/:slug/scrape
 
+### Bulk Re-Scrape Products
+
+POST /api/products/scrape-all
+
+
 ### Health Check
 
 GET /health
