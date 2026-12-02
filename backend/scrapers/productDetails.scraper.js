@@ -21,10 +21,22 @@ export const scrapeProductDetails = async (page,url) => {
   
   
 
-  const price = await page.locator("text=/£\\d+\\.\\d+/").first().textContent();
+ const priceText = await page
+  .locator("text=/£\\d+\\.\\d{2}/")
+  .first()
+  .textContent();
 
-  console.log("Price:", price);
-  const numericPrice = Number(price.replace("£", ""));
+console.log("Price text:", priceText);
+
+const priceMatch = priceText?.match(/£\s*(\d+\.\d{2})/);
+
+if (!priceMatch) {
+  throw new Error("Unable to extract a valid book price");
+}
+
+const numericPrice = Number(priceMatch[1]);
+
+console.log("Numeric price:", numericPrice);
 
 
   const productDetails = {
